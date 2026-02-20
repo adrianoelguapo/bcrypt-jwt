@@ -1,0 +1,207 @@
+\documentclass[12pt]{article}
+\usepackage[spanish]{babel}
+\usepackage[letterpaper,top=2cm,bottom=2cm,left=3cm,right=3cm,marginparwidth=1.75cm]{geometry}
+\usepackage{tabularx}
+\usepackage{fancyvrb}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage{ragged2e}
+\usepackage[hidelinks]{hyperref}
+\usepackage[T1]{fontenc}
+\renewcommand*\familydefault{\sfdefault}
+\usepackage{librefranklin}
+
+\setcounter{tocdepth}{2}
+\setlength{\parindent}{0pt}
+\onehalfspacing
+
+\begin{document}
+
+\begin{titlepage}
+
+    \centering
+    \vspace*{1 cm}
+    \Huge
+    \textbf{BCRYPT Y JWT}
+
+    \vspace{0.5 cm}
+    \Large
+    Programación de Servicios y Procesos
+
+    \vspace{5.5 cm}
+    \textbf{Adrián Condines Celada}
+
+    \vspace{0.8 cm}    
+    \normalsize
+    Aula Estudio\\
+
+    \vspace{0.8 cm}
+    2º Ciclo Superior - Desarrollo de Aplicaciones Multiplataforma\\
+
+    \vspace{0.8 cm}
+    Curso 2025 - 2026
+
+\end{titlepage}
+
+\justify
+\tableofcontents
+\newpage
+
+\justify
+\section{Introducción}
+
+\justify
+Esta práctica tiene como objetivo implementar \textbf{JWT} y \textbf{BCRYPT} para la autenticación de usuarios y hasheo de contraseñas.
+
+\justify
+Si se desea corregir el código de la práctica, se debe acceder al archivo \textbf{index.py} del backend de la aplicación (práctica de Orto) disponible en \href{https://github.com/adrianoelguapo/encore-backend/blob/main/api/index.py}{\textbf{este enlace}} y al archivo \textbf{/src/services/authService.js} del repositorio del frontend (también de la práctica de Orto) disponible en \href{https://github.com/adrianoelguapo/encore-desktop/blob/main/src/services/authService.js}{\textbf{este enlace}}.
+
+\section{Dependencias Necesarias}
+
+\justify
+Ya que el backend está hecho en \textbf{Flask}, se han utilizado las siguientes dependencias:
+
+\begin{itemize}
+
+    \item bcrypt
+    \item flask-bcrypt
+    \item pyJWT
+    
+\end{itemize}
+
+\justify
+Estas dependencias pueden instalarse ejecutando el siguiente comando en la terminal: \newline
+
+\centering
+\texttt{pip install bcrypt flask-bcrypt pyJWT}
+
+\justify
+Al estar incluidas en el archivo \texttt{requirements.txt}, se pueden instalar todas las dependencias ejecutando el siguiente comando: \newline
+
+\centering
+\texttt{pip install -r <ruta\_requirements.txt>}
+
+\justify
+\section{Implementación}
+
+\justify
+El primer paso es importar las librerías necesarias:
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=10cm]{images/1.png}
+
+\end{figure}
+
+\newpage
+
+\justify
+Una vez importadas las librerías, se debe instanciar \textbf{bcrypt} y definir la clave de hasheo:
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=\textwidth]{images/2.png}
+
+\end{figure}
+
+\justify
+Ya definida la clave de hasheo y definida la instancia de bcrypt, se explicará la impementación utilizando el endpoint de registro de usuarios como ejemplo. El primer paso será obtener los datos de la petición HTTP y uns vez obtenidos se hasheará la contraseña utilizando el método \textbf{generate\_password\_hash()} pasándole la contraseña como parámetro.
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=13cm]{images/3.png}
+
+\end{figure}
+
+\justify
+Una vez hasheada la contraseña, se insertará el nuevo usuario en la base de datos con la contraseña hasheada.
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=10cm]{images/4.png}
+
+\end{figure}
+
+\newpage
+
+\justify
+Ya con el usuario añadido a la base de datos, se generará el token utilizando la \textbf{SECRET\_KEY} definida anteriormente, se le dará una duración de 24 horas y se hasheará utilizando el algoritmo \textbf{HS256}.
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=10cm]{images/5.png}
+
+\end{figure}
+
+\justify
+El último paso en el backend es devolver los datos del usuario y el token al frontend.
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=10cm]{images/6.png}
+
+\end{figure}
+
+\justify
+El siguiente paso será explicar la implementación en el frontend y hay que dirigirse al servicio de autenticación mencionado en la introducción y el primer paso es inciar las variables donde se guardarán tanto el token como el nombre del usuario en la memoria del navegador.
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=12cm]{images/7.png}
+
+\end{figure}
+
+\newpage
+
+\justify
+Una vez hecha la petición el endpoint del backend que maneja el registro de usuarios, se parsea la respuesta a JSON y se guardan el token y el nombre de usuario en las variables creadas previamente.
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=10cm]{images/8.png}
+
+\end{figure}
+
+\section{Prueba}
+
+\justify
+Para comprobar que todo funciona, se creará un nuevo usuario utilizando el formulario de registro.
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=9cm]{images/9.png}
+
+\end{figure}
+
+\newpage
+
+\justify
+Al crear el usuario, se puede ver en el sistema gestor de base de datos que la contraseña está hasheada.
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=12cm]{images/10.png}
+
+\end{figure}
+
+\justify
+Al observar una de las peticiones en las DevTools, se puede ver que el token se almacena correctamente en la memoria del navegador.
+
+\begin{figure}[h]
+
+    \centering
+    \includegraphics[width=\textwidth]{images/11.png}
+
+\end{figure}
+
+\end{document}
